@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jetzt Kontakt aufnehmen</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6fb;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #1a3a6c;
+      color: #fff;
+      padding: 20px 24px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+      max-width: 520px;
+      width: 100%;
+      padding: 40px 36px 36px;
+    }
+
+    .card h2 {
+      font-size: 1.35rem;
+      color: #1a3a6c;
+      margin-bottom: 8px;
+    }
+
+    .card p.subtitle {
+      color: #555;
+      font-size: 0.97rem;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #c8d0e0;
+      border-radius: 6px;
+      font-size: 0.97rem;
+      color: #222;
+      background: #f9fafc;
+      transition: border-color 0.2s;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #1a3a6c;
+      background: #fff;
+    }
+
+    input.error,
+    textarea.error,
+    select.error {
+      border-color: #c0392b;
+    }
+
+    .error-msg {
+      color: #c0392b;
+      font-size: 0.82rem;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .privacy-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .privacy-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: #1a3a6c;
+    }
+
+    .privacy-row label {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: #555;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .privacy-row label a {
+      color: #1a3a6c;
+      text-decoration: underline;
+    }
+
+    .privacy-error-spacing {
+      margin-top: -16px;
+      margin-bottom: 18px;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background: #1a3a6c;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button[type="submit"]:hover {
+      background: #15305c;
+    }
+
+    button[type="submit"]:active {
+      transform: scale(0.98);
+    }
+
+    button[type="submit"]:disabled {
+      background: #7a9ac5;
+      cursor: not-allowed;
+    }
+
+    .success-box {
+      display: none;
+      background: #e8f5e9;
+      border: 1.5px solid #43a047;
+      border-radius: 8px;
+      padding: 28px 24px;
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    .success-box.visible {
+      display: block;
+    }
+
+    .success-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .success-box p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .form-area {
+      display: block;
+    }
+
+    .form-area.hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.8rem;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Jetzt unverbindlich anfragen</h1>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Kostenlose Beratung sichern</h2>
+      <p class="subtitle">
+        Füllen Sie das Formular aus &ndash; wir melden uns innerhalb von 24 Stunden bei Ihnen.
+      </p>
+
+      <div class="form-area" id="formArea">
+        <form id="leadForm" novalidate>
+          <div class="form-group">
+            <label for="name">Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Vor- und Nachname" autocomplete="name" required />
+            <span class="error-msg" id="nameError">Bitte geben Sie Ihren Namen ein.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-Mail-Adresse <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" placeholder="ihre@email.de" autocomplete="email" required />
+            <span class="error-msg" id="emailError">Bitte geben Sie eine gültige E-Mail-Adresse ein.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Telefonnummer</label>
+            <input type="tel" id="phone" name="phone" placeholder="+49 000 000000" autocomplete="tel" />
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Ich interessiere mich für <span aria-hidden="true">*</span></label>
+            <select id="subject" name="subject" required>
+              <option value="" disabled selected>Bitte wählen&hellip;</option>
+              <option value="beratung">Persönliche Beratung</option>
+              <option value="angebot">Angebot anfordern</option>
+              <option value="information">Weitere Informationen</option>
+              <option value="sonstiges">Sonstiges</option>
+            </select>
+            <span class="error-msg" id="subjectError">Bitte wählen Sie eine Option aus.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Nachricht</label>
+            <textarea id="message" name="message" placeholder="Ihre Anfrage oder Fragen&hellip;"></textarea>
+          </div>
+
+          <div class="privacy-row">
+            <input type="checkbox" id="privacy" name="privacy" required />
+            <label for="privacy">
+              Ich stimme der Verarbeitung meiner Daten gemäß der
+              <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>
+              zu. <span aria-hidden="true">*</span>
+            </label>
+          </div>
+          <span class="error-msg privacy-error-spacing" id="privacyError">Bitte stimmen Sie der Datenschutzerklärung zu.</span>
+
+          <button type="submit" id="submitBtn">Jetzt kostenlos anfragen</button>
+        </form>
+      </div>
+
+      <div class="success-box" id="successBox">
+        <h3>&#10003; Vielen Dank für Ihre Anfrage!</h3>
+        <p>Wir haben Ihre Nachricht erhalten und melden uns so schnell wie möglich bei Ihnen.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> &mdash; Alle Rechte vorbehalten
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const form = document.getElementById('leadForm');
+    const formArea = document.getElementById('formArea');
+    const successBox = document.getElementById('successBox');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function showError(inputId, errorId, show) {
+      const input = document.getElementById(inputId);
+      const error = document.getElementById(errorId);
+      if (show) {
+        input.classList.add('error');
+        error.classList.add('visible');
+      } else {
+        input.classList.remove('error');
+        error.classList.remove('visible');
+      }
+    }
+
+    function validateForm() {
+      let valid = true;
+
+      const name = document.getElementById('name').value.trim();
+      showError('name', 'nameError', !name);
+      if (!name) valid = false;
+
+      const email = document.getElementById('email').value.trim();
+      const emailOk = email && EMAIL_REGEX.test(email);
+      showError('email', 'emailError', !emailOk);
+      if (!emailOk) valid = false;
+
+      const subject = document.getElementById('subject').value;
+      showError('subject', 'subjectError', !subject);
+      if (!subject) valid = false;
+
+      const privacy = document.getElementById('privacy').checked;
+      const privacyError = document.getElementById('privacyError');
+      const privacyInput = document.getElementById('privacy');
+      if (!privacy) {
+        privacyInput.classList.add('error');
+        privacyError.classList.add('visible');
+        valid = false;
+      } else {
+        privacyInput.classList.remove('error');
+        privacyError.classList.remove('visible');
+      }
+
+      return valid;
+    }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      if (!validateForm()) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wird gesendet\u2026';
+
+      const data = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value.trim(),
+      };
+
+      try {
+        // Submit the lead data to the configured endpoint.
+        // Replace FORM_ENDPOINT with your actual form processing URL
+        // (e.g. Formspree, Netlify Forms, or your own API).
+        const FORM_ENDPOINT = form.dataset.endpoint || '';
+
+        if (FORM_ENDPOINT) {
+          const response = await fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(data),
+          });
+
+          if (!response.ok) {
+            throw new Error('Server error: ' + response.status);
+          }
+        } else {
+          console.warn('Lead form: no data-endpoint configured. Lead was NOT sent to any backend.');
+        }
+
+        // Show success state
+        formArea.classList.add('hidden');
+        successBox.classList.add('visible');
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Jetzt kostenlos anfragen';
+        alert('Es ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut oder kontaktieren Sie uns direkt.');
+        console.error('Form submission error:', err);
+      }
+    });
+
+    // Live validation feedback on blur
+    ['name', 'email', 'subject'].forEach(function (id) {
+      document.getElementById(id).addEventListener('blur', function () {
+        if (id === 'name') {
+          showError('name', 'nameError', !this.value.trim());
+        } else if (id === 'email') {
+          const ok = this.value.trim() && EMAIL_REGEX.test(this.value.trim());
+          showError('email', 'emailError', !ok);
+        } else if (id === 'subject') {
+          showError('subject', 'subjectError', !this.value);
+        }
+      });
+    });
+
+    document.getElementById('privacy').addEventListener('change', function () {
+      const privacyError = document.getElementById('privacyError');
+      if (this.checked) {
+        this.classList.remove('error');
+        privacyError.classList.remove('visible');
+      }
+    });
+  </script>
+</body>
+</html>
